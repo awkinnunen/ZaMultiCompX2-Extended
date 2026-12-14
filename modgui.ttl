@@ -1,0 +1,18 @@
+
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+
+<https://github.com/awkinnunen/ZaMultiCompX2-Extended>
+    modgui:gui [
+        modgui:brand "awkinnunen" ;
+        modgui:label "ZaMultiCompX2 Extended" ;
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-zamulticompx2.html> ;
+        modgui:stylesheet <modgui/stylesheet-zamulticompx2.css> ;
+        modgui:javascript <modgui/dynamics.js> ;
+        modgui:screenshot <modgui/screenshot.png> ;
+        modgui:thumbnail <modgui/thumbnail.png> ;
+        modgui:monitoredOutputs
+            [ lv2:symbol "gr1" ], [ lv2:symbol "gr2" ], [ lv2:symbol "gr3" ],
+            [ lv2:symbol "outlo" ], [ lv2:symbol "outmed" ], [ lv2:symbol "outhi" ]
+    ] .
