@@ -6,6 +6,8 @@ all: dpf/Makefile.plugins.mk
 	$(MAKE) -C plugin lv2
 	$(MAKE) -C dpf/utils/lv2-ttl-generator
 	cd $(BUNDLE) && ../../dpf/utils/lv2_ttl_generator ./ZaMultiCompX2Extended.so
+	# DPF ends the port list at the first meter. Two inputs follow the meters.
+	sed -i '/lv2:symbol "globalgain"/,+2 s/] \./] ,/' $(BUNDLE)/presets.ttl
 	cat modgui.ttl >> $(BUNDLE)/manifest.ttl
 	cp -r modgui COPYING NOTICE.DPF NOTICE.LV2 CREDITS.md $(BUNDLE)/
 
