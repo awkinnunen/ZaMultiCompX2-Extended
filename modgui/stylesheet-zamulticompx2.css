@@ -16,10 +16,10 @@
 .za-multi{{{cns}}} .za-fader small {min-height:11px;color:#516067;font:10px/11px Arial}
 .za-multi{{{cns}}} .za-slider-image {width:36px;height:90px;margin:0 auto;background-image:url(/resources/slider.png{{{ns}}});background-repeat:no-repeat;background-size:auto 90px;cursor:ns-resize}
 .za-multi{{{cns}}} .za-reading {font:600 11px/15px Arial;font-variant-numeric:tabular-nums}
-.za-multi{{{cns}}} .za-bottom {margin-top:8px;padding:6px 11px;gap:20px;border-radius:6px;background:#10181c;align-items:flex-start}
-.za-multi{{{cns}}} canvas {width:220px;height:170px;display:block}
+.za-multi{{{cns}}} .za-bottom {margin-top:6px;padding:6px 11px;gap:16px;border-radius:6px;background:#10181c;align-items:flex-start}
+.za-multi{{{cns}}} canvas {width:262px;height:120px;display:block}
 .za-multi{{{cns}}} .za-reduction {width:137px}
-.za-multi{{{cns}}} .za-band {color:var(--band);margin:18px 0;font:600 12px/14px Arial}
+.za-multi{{{cns}}} .za-band {color:var(--band);margin:14px 0 0;font:600 12px/14px Arial}
 .za-multi{{{cns}}} .za-band b {float:right;color:#e3e9ec;font:12px/14px monospace}
 .za-multi{{{cns}}} .za-track {height:5px;margin-top:5px;border-radius:2px;overflow:hidden;background:#35434c}
 .za-multi{{{cns}}} .za-track i {display:block;height:100%;width:0;background:var(--band)}
@@ -30,3 +30,26 @@
 .za-multi{{{cns}}} .za-mode select {font:600 12px Arial;background:#263137;color:#edf2f4;border:1px solid #63717a;border-radius:4px;padding:3px;cursor:pointer}
 .za-multi{{{cns}}} .za-mode {cursor:default}
 .za-multi{{{cns}}} .za-global {margin-left:auto}
+.za-multi{{{cns}}} .za-cross {display:none;margin-top:6px;border-radius:6px;background:#10181c;height:48px;grid-template-columns:96px 1fr 96px;align-items:center;text-align:center;font:600 12px/16px Arial;user-select:none}
+.za-multi{{{cns}}} .za-cross.za-ready {display:grid}
+.za-multi{{{cns}}} .za-cross .za-low {--tint:#ff8170}
+.za-multi{{{cns}}} .za-cross .za-high {--tint:#82baff}
+.za-multi{{{cns}}} .za-cross output {display:block;font:700 15px/18px Arial;font-variant-numeric:tabular-nums;color:var(--tint)}
+.za-multi{{{cns}}} .za-rail {position:relative;height:100%;cursor:ew-resize;touch-action:none}
+.za-multi{{{cns}}} .za-line {position:absolute;inset:16px 0 auto;height:6px;border-radius:3px;background:linear-gradient(to right,#ff8170 var(--low),#a5df86 var(--low),#a5df86 var(--high),#82baff var(--high))}
+.za-multi{{{cns}}} .za-rail small {position:absolute;top:31px;transform:translateX(-50%);color:#bfced4;font:11px/13px Arial}
+.za-multi{{{cns}}} .za-rail small::before {content:"";position:absolute;bottom:100%;left:50%;width:1px;height:4px;background:#819099}
+.za-multi{{{cns}}} .za-handle {position:absolute;top:19px;width:32px;height:34px;transform:translate(-50%,-50%);display:grid;place-items:center;outline:none}
+.za-multi{{{cns}}} .za-handle::before {content:"";width:18px;height:18px;border:4px solid var(--tint);box-shadow:0 0 0 2px #10181c;background:#19242a;border-radius:50%}
+.za-multi{{{cns}}} .za-handle:focus-visible::before, .za-multi{{{cns}}} .za-handle:hover::before, .za-multi{{{cns}}} .za-handle.za-grab::before {background:#fff}
+.za-multi{{{cns}}} .za-near .za-handle {width:20px}
+.za-multi{{{cns}}} .za-close .za-handle {height:20px}
+.za-multi{{{cns}}} .za-close .za-low {top:9px}
+.za-multi{{{cns}}} .za-close .za-high {top:29px}
+.za-multi{{{cns}}} .za-cross.za-ready + .za-bottom .za-fallback {position:absolute;visibility:hidden;pointer-events:none}
+.za-multi{{{cns}}} .za-cross.za-ready + .za-bottom .za-global {width:62px}
+.za-multi{{{cns}}} .za-cross.za-ready + .za-bottom .za-reduction {width:222px}
+.za-multi{{{cns}}} .za-plot {margin-right:auto}
+.za-multi{{{cns}}} .za-rail small[class] {color:var(--tint);font-weight:bold}
+.za-multi{{{cns}}} .za-rail small[class]::before {left:calc(50% - 5px);bottom:auto;top:-29px;border:5px solid transparent;border-bottom:0;border-top:6px solid currentColor;width:0;height:0;background:none}
+.za-multi{{{cns}}} .za-rail small {pointer-events:none}

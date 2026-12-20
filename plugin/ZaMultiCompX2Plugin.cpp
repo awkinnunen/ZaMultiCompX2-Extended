@@ -232,7 +232,7 @@ void ZaMultiCompX2Plugin::initParameter(uint32_t index, Parameter& parameter)
         parameter.unit       = "Hz";
         parameter.ranges.def = 160.0f;
         parameter.ranges.min = 20.0f;
-        parameter.ranges.max = 1400.0f;
+        parameter.ranges.max = 14000.0f;
         break;
     case paramXover2:
         parameter.hints      = kParameterIsAutomatable | kParameterIsLogarithmic;
@@ -240,7 +240,7 @@ void ZaMultiCompX2Plugin::initParameter(uint32_t index, Parameter& parameter)
         parameter.symbol     = "xover2";
         parameter.unit       = "Hz";
         parameter.ranges.def = 1400.0f;
-        parameter.ranges.min = 1400.0f;
+        parameter.ranges.min = 20.0f;
         parameter.ranges.max = 14000.0f;
         break;
     case paramToggle1:
@@ -681,10 +681,10 @@ void ZaMultiCompX2Plugin::setParameterValue(uint32_t index, float value)
         gainr[2] = value;
         break;
     case paramXover1:
-        xover1 = value;
+        xover1 = std::min(14000.f, std::max(20.f, value));
         break;
     case paramXover2:
-        xover2 = value;
+        xover2 = std::min(14000.f, std::max(20.f, value));
         break;
     case paramToggle1:
         toggle[0] = value;
@@ -833,6 +833,7 @@ void ZaMultiCompX2Plugin::calc_lr4(float f, int i)
 {
 	float srate = getSampleRate();
 
+	f = std::min(f, srate * 0.49f);
 	linear_svf_set_xover(&simper[0][i], srate, f, 0.25);
 	linear_svf_set_xover(&simper[1][i], srate, f, 0.25);
 }
@@ -929,17 +930,20 @@ void ZaMultiCompX2Plugin::run(const float** inputs, float** outputs, uint32_t fr
     const bool midAudible = !anySolo || listen[1] > 0.5f;
     const bool highAudible = !anySolo || listen[2] > 0.5f;
 
-        if (oldxover1 != xover1) {
-		calc_lr4(xover1, 0);
-		calc_lr4(xover1, 1);
-		oldxover1 = xover1;
-	}
-
-        if (oldxover2 != xover2) {
-		calc_lr4(xover2, 2);
-		calc_lr4(xover2, 3);
-		oldxover2 = xover2;
-	}
+    // External automation can cross or deliver the two ports in either order.
+    // Keep host values untouched, including narrow or coincident legacy splits.
+    const float splitLow = std::min(xover1, xover2);
+    const float splitHigh = std::max(xover1, xover2);
+    if (oldxover1 != splitLow) {
+        calc_lr4(splitLow, 0);
+        calc_lr4(splitLow, 1);
+        oldxover1 = splitLow;
+    }
+    if (oldxover2 != splitHigh) {
+        calc_lr4(splitHigh, 2);
+        calc_lr4(splitHigh, 3);
+        oldxover2 = splitHigh;
+    }
 
     const float sampleRate = getSampleRate();
     const float rate = 2. * M_PI * 5.;

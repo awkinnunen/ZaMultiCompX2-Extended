@@ -79,13 +79,22 @@
             <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="mak3" title="Makeup"></div>
             <span class="za-reading" data-symbol="mak3"></span>
         </div></div></section></div>
+    <div class="za-cross" role="group" aria-label="Crossover frequencies">
+        <div class="za-low">Low / Mid<output>160 Hz</output></div>
+        <div class="za-rail">
+            <div class="za-line"></div>
+            <div class="za-handle za-low" role="slider" tabindex="0" aria-label="Low / Mid crossover" aria-valuemin="20" aria-valuemax="14000" aria-valuenow="160"></div>
+            <div class="za-handle za-high" role="slider" tabindex="0" aria-label="Mid / High crossover" aria-valuemin="20" aria-valuemax="14000" aria-valuenow="1400"></div>
+        </div>
+        <div class="za-high">Mid / High<output>1400 Hz</output></div>
+    </div>
     <div class="za-bottom">
-    <div class="za-plot"><h3>Transfer curve</h3><canvas width="440" height="340" aria-label="Input versus output level in decibels"></canvas></div>
-    <div class="za-reduction"><h3>Gain reduction</h3><div class="za-band" style="--band:#ff8170"><span>Low</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#a5df86"><span>Mid</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#82baff"><span>High</span><b>0.0 dB</b><div class="za-track"><i></i></div></div></div><div class="za-global"><div class="za-faders"><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+    <div class="za-plot"><h3>Transfer curve</h3><canvas width="524" height="240" aria-label="Input versus output level in decibels"></canvas></div>
+    <div class="za-reduction"><h3>Gain reduction</h3><div class="za-band" style="--band:#ff8170"><span>Low</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#a5df86"><span>Mid</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#82baff"><span>High</span><b>0.0 dB</b><div class="za-track"><i></i></div></div></div><div class="za-global"><div class="za-faders"><div class="za-fader za-fallback" mod-role="icon-button" mod-button-type="slider">
             <label>Low/Mid<small>Hz</small></label>
             <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="xover1" title="Low/Mid"></div>
             <span class="za-reading" data-symbol="xover1"></span>
-        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+        </div><div class="za-fader za-fallback" mod-role="icon-button" mod-button-type="slider">
             <label>Mid/High<small>Hz</small></label>
             <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="xover2" title="Mid/High"></div>
             <span class="za-reading" data-symbol="xover2"></span>

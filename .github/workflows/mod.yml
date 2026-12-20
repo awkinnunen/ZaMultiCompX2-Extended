@@ -1,0 +1,45 @@
+name: MOD packages
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/**', '.github/workflows/mod.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event.head_commit.message == 'Release ZaMultiCompX2 Extended 1.0.2'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          (cd downloads && sha256sum --check SHA256SUMS)
+          name=ZaMultiCompX2-Extended-1.0.2
+          mkdir source
+          git archive HEAD COPYING CREDITS.md Makefile NOTICE.DPF NOTICE.LV2 README.md modgui modgui.ttl plugin tools | tar xf - -C source
+          make -C source dpf/Makefile.plugins.mk
+          test "$(git -C source/dpf rev-parse HEAD)" = 95ca137d46fae634b70e5d6f2c62ace6de6e9323
+          mv source "$name"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --exclude=.git -czf "downloads/$name-source.tar.gz" "$name"
+          mkdir check
+          tar xzf "downloads/$name-source.tar.gz" -C check
+          make -C "check/$name" NOOPT=true PKG_CONFIG=false
+          for target in Dwarf MOD-Desktop-Linux-x86_64; do
+            mkdir "$target"
+            tar xzf "downloads/$name-$target.tar.gz" -C "$target"
+            diff -r --exclude='*.so' "check/$name/bin/ZaMultiCompX2Extended.lv2" "$target/ZaMultiCompX2Extended.lv2"
+          done
+          readelf -h Dwarf/*.lv2/*.so | grep AArch64
+          readelf -h MOD-Desktop-Linux-x86_64/*.lv2/*.so | grep X86-64
+          (cd downloads && sha256sum *.tar.gz > SHA256SUMS)
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v1.0.2 --target "$GITHUB_SHA" --title "ZaMultiCompX2 Extended 1.0.2" --notes-file release.md downloads/*
+          gh release download v1.0.2 --dir verified
+          (cd verified && sha256sum --check ../downloads/SHA256SUMS)
