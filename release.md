@@ -1,4 +1,6 @@
-[Try the new crossover strip](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop downloads](https://github.com/awkinnunen/audio-plugins/releases/tag/zam-1.0.2)
+This UI revision adds the wave logo to the extended MOD panel. The compressor, controls and saved settings are unchanged.
+
+[Try the new crossover strip](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop downloads](https://github.com/awkinnunen/audio-plugins/releases/tag/desktop-2026-12-21)
 
 Use the red and blue handles to set both crossover frequencies anywhere from 20 Hz to 14 kHz. Drag one into the other to push it along. Hold Shift to fine-tune or double-click to return to 160 Hz and 1,400 Hz.
 

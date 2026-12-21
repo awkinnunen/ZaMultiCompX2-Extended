@@ -4,11 +4,11 @@ A three-band stereo LV2 compressor for MOD Desktop and MOD devices. This indepen
 
 ![Extended MOD panel showing three bands, detector modes, transfer curves and gain reduction](modgui/screenshot.png)
 
-[Try the crossover strip in your browser](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop plug-ins](https://github.com/awkinnunen/audio-plugins/releases/tag/zam-1.0.2)
+[Try the crossover strip in your browser](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop plug-ins](https://github.com/awkinnunen/audio-plugins/releases/tag/desktop-2026-12-21)
 
 ## Install version 1.0.2
 
-Download a [release package](https://github.com/awkinnunen/ZaMultiCompX2-Extended/releases/tag/v1.0.2). Each binary archive contains one complete `ZaMultiCompX2Extended.lv2` folder. Keep its contents together.
+Download a [release package](https://github.com/awkinnunen/ZaMultiCompX2-Extended/releases/tag/v1.0.2-ui.1). Each binary archive contains one complete `ZaMultiCompX2Extended.lv2` folder. Keep its contents together.
 
 * **MOD Dwarf** — Use the Dwarf archive (AArch64). With the Dwarf connected over USB, run this from the download directory on Linux. The MOD SDK installer unpacks the archive on the pedal.
 
