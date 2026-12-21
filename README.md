@@ -4,7 +4,7 @@ A three-band stereo LV2 compressor for MOD Desktop and MOD devices. This indepen
 
 ![Extended MOD panel showing three bands, detector modes, transfer curves and gain reduction](modgui/screenshot.png)
 
-[Try the crossover strip in your browser](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop plug-ins](https://github.com/awkinnunen/audio-plugins/releases/tag/desktop-2026-12-21)
+[Try the crossover strip in your browser](https://awkinnunen.github.io/audio-plugins/#zam) · [Native desktop plug-ins](https://github.com/awkinnunen/audio-plugins/releases/tag/desktop-2026-12-21-wave)
 
 ## Install version 1.0.2
 
